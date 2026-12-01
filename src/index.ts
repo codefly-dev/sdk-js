@@ -21,6 +21,7 @@ export {
   getCurrentService,
   getCurrentServiceVersion,
   getCurrentFixture,
+  isLocal,
   unreadableEndpointCarriers,
 } from "./parsing";
 
@@ -45,6 +46,7 @@ export type { FetchEndpointOptions } from "./routing";
 
 // Errors.
 export {
+  DependencyAddressUnresolvedError,
   NetworkInstanceAmbiguousError,
   NetworkInstanceNotFoundError,
   RouteNotFoundError,
