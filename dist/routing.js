@@ -1,7 +1,6 @@
 "use strict";
-// URL resolution + a small typed fetch wrapper on top of the parsed
-// endpoint table. Kept deliberately minimal — most consumers only need
-// endpoint() or routing[method]() and write their own fetch.
+// Generated service clients use SDK routing to reach resolved endpoints.
+// This module owns endpoint lookup and the HTTP transport wrapper.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.HttpError = exports.routing = void 0;
 exports.endpoint = endpoint;

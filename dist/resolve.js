@@ -23,10 +23,8 @@ function buildArgs(service, apiType, opts) {
 }
 // Strip ANSI color codes the CLI may emit.
 const ANSI = /\x1b\[[0-9;]*m/g;
-// Parse codefly's tabwriter table:
-//   NAME  TYPE  VISIBILITY  ADDRESS                 STATUS
-//   rest  rest  private     http://localhost:10122  down
-// Returns the first ADDRESS as a URL (host:port normalized to http://), or null.
+// Read the first address from the CLI's endpoint table, adding an HTTP scheme
+// to a bare host and port. Return null for an empty or unrecognized table.
 function parseAddress(table) {
     const lines = table
         .replace(ANSI, "")
@@ -44,7 +42,7 @@ function parseAddress(table) {
     return null;
 }
 /** Resolve a service endpoint's address via `codefly get endpoints`.
- *  Returns a URL (e.g. "http://localhost:10122") or null if unresolved. */
+ *  Returns the resolved URL or null if no address was reported. */
 async function resolveServiceAddress(service, apiType, opts = {}) {
     const bin = opts.codeflyBinary ?? "codefly";
     try {
