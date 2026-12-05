@@ -8,7 +8,7 @@ export interface ResolveOptions {
     codeflyBinary?: string;
 }
 /** Resolve a service endpoint's address via `codefly get endpoints`.
- *  Returns a URL (e.g. "http://localhost:10122") or null if unresolved. */
+ *  Returns the resolved URL or null if no address was reported. */
 export declare function resolveServiceAddress(service: string, apiType: EndpointProtocol, opts?: ResolveOptions): Promise<string | null>;
 /** Synchronous variant — for synchronous config files that can't await
  *  (e.g. Playwright's playwright.config.ts, evaluated at load time). */

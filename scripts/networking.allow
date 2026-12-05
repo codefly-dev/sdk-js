@@ -1,0 +1,11 @@
+# Endpoint parser inputs are never contacted. Keep each fixture tied to its test.
+vector	src/__tests/internal.test.ts	http://localhost:8080	The route parser preserves a supplied HTTP origin.
+vector	src/__tests/internal.test.ts	localhost:8080	The parser normalizes a scheme-free REST carrier.
+vector	src/__tests/internal.test.ts	localhost:9090	The parser accepts a host and port for Connect discovery.
+vector	src/__tests/internal.test.ts	http://localhost:9090	Expected normalized Connect origin.
+vector	src/__tests/internal.test.ts	localhost:42152	Generic HTTP carrier from the host.
+vector	src/__tests/internal.test.ts	http://localhost:42152	Expected normalized generic HTTP origin.
+vector	src/__tests/unreadable-carrier.test.ts	127.0.0.1:50620	Identical carrier value isolates the effect of an unknown protocol.
+vector	src/__tests/unreadable-carrier.test.ts	http://127.0.0.1:50620	Expected normalized origin when the protocol is supported.
+transport	src/dependencies.ts	fetch	The SDK owns the HTTP readiness probe against the resolved dependency.
+transport	src/routing.ts	fetch	The SDK sends the request to the endpoint it resolved for its public fetchEndpoint API.
